@@ -8,9 +8,10 @@ class Monster:
         random.seed(time())
         self.alive = True
         self.health = 1
-        self.damage = 1
+        self.attack = 1
         self.accuracy = 1.0
         self.description = ""
+        self.reward = 5 * difficulty_allocation
         if difficulty_allocation < 1:
             raise ValueError("difficulty_allocation must be positive")
         try:
@@ -48,7 +49,7 @@ class Skeleton(Monster):
     def __init__(self, difficulty_allocation):
         super().__init__(difficulty_allocation)
         self.health = 40 * ceil(1/3 * difficulty_allocation)
-        self.damage = 5 * ceil(1/3 * difficulty_allocation)
+        self.attack = 5 * ceil(1/3 * difficulty_allocation)
         self.accuracy = 0.8
         self.description = "Skeleton"
 
@@ -56,7 +57,7 @@ class Zombie(Monster):
     def __init__(self, difficulty_allocation):
         super().__init__(difficulty_allocation)
         self.health = 30 * ceil(1/2 * difficulty_allocation)
-        self.damage = 3 * ceil(1/2 * difficulty_allocation)
+        self.attack = 3 * ceil(1/2 * difficulty_allocation)
         self.accuracy = 0.9
         self.description = "Zombie"
 
@@ -64,7 +65,7 @@ class Slime(Monster):
     def __init__(self, difficulty_allocation):
         super().__init__(difficulty_allocation)
         self.health = 10 * ceil(1/4 * difficulty_allocation)
-        self.damage = 8 * ceil(3/4 * difficulty_allocation)
+        self.attack = 8 * ceil(3/4 * difficulty_allocation)
         self.accuracy = 0.5
         self.description = "Slime"
 

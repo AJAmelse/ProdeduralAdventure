@@ -36,9 +36,9 @@ class Weapon(Item):
         self.generate()
 
     def generate(self):
-        self.damage = int(1 + abs(self.difficulty + random.randint(-5, 5)))
+        self.damage = 1 + abs(self.difficulty + random.randint(-5, 5))
         self.durability = int(10 + self.difficulty * random.randint(1, 4))
-        self.description = self.materials[random.randint(0, 1000000000) % (len(self.materials)-1)] + " " + self.weaponTypes[random.randint(0, 1000000000)% (len(self.weaponTypes)-1)] + ": " + self.damage + " damage"
+        self.description = self.materials[random.randint(0, 1000000000) % (len(self.materials)-1)] + " " + self.weaponTypes[random.randint(0, 1000000000)% (len(self.weaponTypes)-1)] + ": " + str(self.damage) + " damage"
 
     def attack(self):
         if not self.broken:
@@ -58,4 +58,4 @@ class Armor(Item):
 
     def generate(self):
         self.armor = int(1 + abs(self.difficulty + random.randint(-5, 5)))
-        self.description = self.materials[random.randint(0, 1000000000) % (len(self.materials)-1)] + " armor" + ": " + self.armor + " defence"
+        self.description = self.materials[random.randint(0, 1000000000) % (len(self.materials)-1)] + " armor" + ": " + str(self.armor) + " defence"
