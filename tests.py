@@ -1,6 +1,6 @@
 import unittest
 from monster import *
-from item
+from item import *
 
 class TestMonster(unittest.TestCase):
 
@@ -32,4 +32,20 @@ class TestMonster(unittest.TestCase):
 
 class TestItems(unittest.TestCase):
     def setUp(self):
-        items = [Weapon()]
+        self.items = [Weapon(5), Armor(10)]
+
+    def raise_error_on_negative_difficulty(self):
+        with self.assertRaises(ValueError):
+            Weapon(-5)
+
+    def raise_error_on_non_int_difficulty(self):
+        values = [True, None, [5], 6.3, "AAAA"]
+        for v in values:
+            with self.subTest(v=v):
+                with self.assertRaises(TypeError):
+                    Weapon(v)
+
+    def has_description_string(self):
+        for i in self.items:
+            self.assertIsInstance(i, str)
+

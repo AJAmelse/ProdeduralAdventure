@@ -1,5 +1,6 @@
 import random
 from time import time
+from math import ceil
 
 
 class Monster:
@@ -9,6 +10,7 @@ class Monster:
         self.health = 1
         self.damage = 1
         self.accuracy = 1.0
+        self.description = ""
         if difficulty_allocation < 1:
             raise ValueError("difficulty_allocation must be positive")
         try:
@@ -35,11 +37,36 @@ class Monster:
             self.alive = False
         return self.alive
 
+    def __str__(self):
+        return self.description
+
+    def __repr__(self):
+        return self.description
+
 
 class Skeleton(Monster):
     def __init__(self, difficulty_allocation):
         super().__init__(difficulty_allocation)
-        self.health = 40
-        self.damage = 5
+        self.health = 40 * ceil(1/3 * difficulty_allocation)
+        self.damage = 5 * ceil(1/3 * difficulty_allocation)
         self.accuracy = 0.8
+        self.description = "Skeleton"
+
+class Zombie(Monster):
+    def __init__(self, difficulty_allocation):
+        super().__init__(difficulty_allocation)
+        self.health = 30 * ceil(1/2 * difficulty_allocation)
+        self.damage = 3 * ceil(1/2 * difficulty_allocation)
+        self.accuracy = 0.9
+        self.description = "Zombie"
+
+class Slime(Monster):
+    def __init__(self, difficulty_allocation):
+        super().__init__(difficulty_allocation)
+        self.health = 10 * ceil(1/4 * difficulty_allocation)
+        self.damage = 8 * ceil(3/4 * difficulty_allocation)
+        self.accuracy = 0.5
+        self.description = "Slime"
+
+
 
