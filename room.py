@@ -5,8 +5,9 @@ from player import Player
 from item import Weapon
 from item import Armor
 
+
 class Room:
-    def __init__(self, difficulty, player):
+    def __init__(self, difficulty: int, player: Player):
         self.difficulty = difficulty
         self.description = ""
         self.player = player
@@ -19,8 +20,9 @@ class Room:
     def next_room(self):
         return "Combat"
 
+
 class Combat(Room):
-    def __init__(self, difficulty, player):
+    def __init__(self, difficulty: int, player: Player):
         super().__init__(difficulty, player)
         self.monsters = []
         self.generate_monsters()
@@ -55,17 +57,17 @@ class Combat(Room):
             for m in self.monsters:
                 md = m.attack
                 self.player.damage(md)
-                print("Took " +str(md)+ " damage from " +str(m))
-
+                print("Took " + str(md) + " damage from " + str(m))
 
     def next_room(self):
-        return "Rest"
+        return "Shop"
+
 
 class Rest(Room):
-    def __init__(difficulty, player):
-        super().__init__(self, difficulty, player)
+    def __init__(self, difficulty: int, player: Player):
+        super().__init__(difficulty, player)
 
-    def run():
+    def run(self):
         print("In Rest Room")
         i = input("Equip items? (y/n): ")
         if i == 'y':
@@ -74,11 +76,19 @@ class Rest(Room):
                 self.player.equip_weapon()
             elif i == 'a':
                 self.player.equip_armor()
-        
-
 
 
 class Shop(Room):
-    def __init__(difficulty, player):
+    def __init__(self, difficulty: int, player: Player):
         super().__init__(self, difficulty, player)
-        self.items = [Weapon(difficulty), Armor(difficulty)]
+        self.items = []
+        self.gen_items(self)
+
+    def gen_items(self, allocated=0):
+        if allocated == self.difficulty:
+            return
+        else:
+            a = random.randint(1, self.difficulty-allocated)
+            self.items.append(random.choice([Weapon(a), Armor(a)]))
+            allocated += a
+            self.generate_monsters(allocated)
